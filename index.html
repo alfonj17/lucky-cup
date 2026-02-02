@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Cup 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="profile-header-img">
+                <img src="/images/captura_logo_lucas.png" alt="Lucas">
+            </div>
+            <h1 class="logo">LUCKY <span class="highlight">CUP</span></h1>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="matches">Partidos</button>
+            <button class="nav-btn" data-tab="leaderboard">Clasificación</button>
+        </nav>
+
+        <main id="matches" class="tab-content active">
+            <div class="rounds-container" id="rounds-list">
+                <!-- Matches will be injected here by JS -->
+            </div>
+        </main>
+
+        <main id="leaderboard" class="tab-content">
+            <div class="leaderboard-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Jugador</th>
+                            <th>P</th>
+                            <th>G</th>
+                            <th>Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for score editing -->
+    <div id="score-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Resultado</h2>
+            <div class="match-info-modal">
+                <span id="modal-team1">Team 1</span>
+                <span>VS</span>
+                <span id="modal-team2">Team 2</span>
+            </div>
+            <div class="score-inputs">
+                <input type="number" id="score1" placeholder="0" min="0">
+                <span>-</span>
+                <input type="number" id="score2" placeholder="0" min="0">
+            </div>
+            <button id="save-score-btn" class="primary-btn">Guardar Resultado</button>
+            <button id="delete-score-btn" class="primary-btn"
+                style="background-color: #d32f2f; margin-top: 10px;">Borrar Resultado</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
